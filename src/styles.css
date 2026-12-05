@@ -62,6 +62,12 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-cream: var(--cream);
+  --color-maroon: var(--maroon);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -74,8 +80,14 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.25 0.09 22);
+  --foreground: oklch(0.93 0.05 80);
+  --maroon: oklch(0.3 0.11 24);
+  --gold: oklch(0.8 0.12 80);
+  --gold-light: oklch(0.92 0.07 85);
+  --cream: oklch(0.93 0.04 78);
+  --gradient-gold: linear-gradient(180deg, oklch(0.95 0.06 88), oklch(0.8 0.11 75));
+  --gradient-maroon: radial-gradient(ellipse at 70% 10%, oklch(0.45 0.17 30), oklch(0.27 0.1 22) 55%, oklch(0.2 0.08 20));
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
@@ -152,5 +164,143 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-serif);
+    background: var(--gradient-maroon) fixed, var(--background);
+  }
+}
+
+@utility text-gold-gradient {
+  background: var(--gradient-gold);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gold-gradient {
+  background: var(--gradient-gold);
+}
+
+@utility glow-gold {
+  box-shadow:
+    0 0 18px color-mix(in oklab, var(--gold) 45%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--gold) 80%, transparent);
+}
+
+@utility frame-gold {
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 22px color-mix(in oklab, var(--gold) 40%, transparent),
+    inset 0 0 0 3px color-mix(in oklab, var(--maroon) 40%, transparent);
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.9);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+@keyframes petal-sway {
+  0%,
+  100% {
+    margin-left: 0;
+  }
+  50% {
+    margin-left: var(--sway, 28px);
+  }
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  animation:
+    petal-fall var(--dur) linear infinite,
+    petal-sway var(--sway-dur, 4.5s) ease-in-out infinite;
+  animation-delay: var(--delay);
+  will-change: transform, opacity;
+}
+
+@keyframes speck-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(var(--speck-dx, 6px), var(--speck-dy, -10px), 0) scale(1.25);
+  }
+}
+
+.gold-speck {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--gold-light) 0%, var(--gold) 45%, transparent 75%);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--gold) 70%, transparent);
+  animation: speck-twinkle var(--twinkle-dur, 5s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes mandala-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mandala-slow {
+  animation: mandala-spin 110s linear infinite;
+}
+
+@keyframes title-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px color-mix(in oklab, var(--gold) 40%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px color-mix(in oklab, var(--gold) 75%, transparent));
+  }
+}
+
+.title-glow {
+  animation: title-glow 4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 1s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal,
+  .gold-speck,
+  .mandala-slow,
+  .title-glow,
+  .rise {
+    animation: none;
+  }
+  .petal {
+    display: none;
   }
 }
